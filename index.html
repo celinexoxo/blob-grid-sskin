@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -67,6 +66,118 @@
     -webkit-transform: translateZ(0);
   }
 
+  /* ======================================================================
+     VERKAUFSHINWEIS
+     ====================================================================== */
+
+  .sale {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(14px, 3vh, 28px);
+    transform: translateX(-50%);
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 10px 10px 18px;
+    max-width: calc(100% - 28px);
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: #fff;
+    white-space: nowrap;
+
+    border-radius: 999px;
+  }
+
+  .sale__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fff;
+    flex: none;
+    animation: salePulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes salePulse {
+    0%, 100% { opacity: 1;   box-shadow: 0 0 0 0 rgba(255, 255, 255, .5); }
+    50%      { opacity: .35; box-shadow: 0 0 0 6px rgba(255, 255, 255, 0); }
+  }
+
+  .sale__text span {
+    opacity: 0.55;
+  }
+
+  .sale__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 17px;
+
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: #fff;
+    text-decoration: none;
+
+    border: 0;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 0.75px rgba(255, 255, 255, 0.32);
+    transition: background .6s cubic-bezier(.22, 1, .36, 1),
+                color .6s cubic-bezier(.22, 1, .36, 1),
+                box-shadow .6s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .sale__btn:hover,
+  .sale__btn:focus-visible {
+    background: #fff;
+    color: #000;
+    box-shadow: inset 0 0 0 0.75px #fff;
+    outline: none;
+  }
+
+  .sale__btn i {
+    display: inline-flex;
+    font-style: normal;
+    transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .sale__btn:hover i,
+  .sale__btn:focus-visible i {
+    transform: translateX(4px);
+  }
+
+  .sale__info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  @media (max-width: 520px) {
+    .sale {
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 26px;
+      text-align: center;
+    }
+
+    .sale__info {
+      gap: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sale__dot {
+      animation: none;
+    }
+  }
+
 </style>
 
 </head>
@@ -75,57 +186,52 @@
 
 <div id="wrap">
 
-<svg
-id="svg"
-xmlns="http://www.w3.org/2000/svg"
-preserveAspectRatio="none"
+  <svg id="svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
 
->
+    <defs>
+      <filter id="mercury" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
+        <feColorMatrix
+          in="blur"
+          mode="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 26 -12"
+          result="threshold"
+        />
+        <feGaussianBlur in="threshold" stdDeviation="0.45" />
+      </filter>
+    </defs>
 
-```
-<defs>
-
-  <filter
-    id="mercury"
-    x="-100%"
-    y="-100%"
-    width="300%"
-    height="300%"
-    color-interpolation-filters="sRGB"
-  >
-
-    <feGaussianBlur
-      in="SourceGraphic"
-      stdDeviation="4"
-      result="blur"
-    />
-
-    <feColorMatrix
-      in="blur"
-      mode="matrix"
-      values="
-        1 0 0 0 0
-        0 1 0 0 0
-        0 0 1 0 0
-        0 0 0 26 -12
-      "
-      result="threshold"
-    />
-
-    <feGaussianBlur
-      in="threshold"
-      stdDeviation="0.45"
-    />
-
-  </filter>
-
-</defs>
-
-<g id="normalDots"></g>
-<g id="liquidGroups"></g>
-```
+    <g id="normalDots"></g>
+    <g id="liquidGroups"></g>
 
   </svg>
+
+  <div class="sale">
+
+    <div class="sale__info">
+
+      <span class="sale__dot"></span>
+
+      <div class="sale__text">
+        sskin.ch <span>steht zum Verkauf</span>
+      </div>
+
+    </div>
+
+    <a class="sale__btn"
+       href="mailto:info@sskin.ch">
+      Anfrage senden
+      <i aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="miter">
+          <path d="M1 6h10M6.5 1.5L11 6l-4.5 4.5" />
+        </svg>
+      </i>
+    </a>
+
+  </div>
 
 </div>
 
@@ -134,37 +240,22 @@ preserveAspectRatio="none"
 
   'use strict';
 
-
   // =========================================================================
   // DOM
   // =========================================================================
 
-  const wrap =
-    document.getElementById('wrap');
+  const wrap = document.getElementById('wrap');
+  const svg = document.getElementById('svg');
+  const normalDots = document.getElementById('normalDots');
+  const liquidGroups = document.getElementById('liquidGroups');
 
-  const svg =
-    document.getElementById('svg');
-
-  const normalDots =
-    document.getElementById('normalDots');
-
-  const liquidGroups =
-    document.getElementById('liquidGroups');
-
-
-  const SVG_NS =
-    'http://www.w3.org/2000/svg';
-
+  const SVG_NS = 'http://www.w3.org/2000/svg';
 
   // =========================================================================
   // DEVICE
   // =========================================================================
 
-  const IS_MOBILE =
-    window.matchMedia(
-      '(pointer: coarse)'
-    ).matches;
-
+  const IS_MOBILE = window.matchMedia('(pointer: coarse)').matches;
 
   // =========================================================================
   // GRID
@@ -176,112 +267,65 @@ preserveAspectRatio="none"
   const MAX_SPACING = 56;
   const MIN_SPACING = 34;
 
+  // Ruhegrösse
+  const BASE_R = IS_MOBILE ? 3.8 : 4.5;
 
-  /*
-   * RUHEGRÖSSE
-   *
-   * Desktop:
-   * vorher 5.5px
-   * jetzt 4.5px
-   *
-   * Mobile:
-   * vorher 4.5px
-   * jetzt 3.8px
-   */
-  const BASE_R =
-    IS_MOBILE
-      ? 3.8
-      : 4.5;
-
-
-  /*
-   * Maximale Grösse aktiver Punkte
-   * bleibt bewusst erhalten.
-   */
-  const MAX_R =
-    IS_MOBILE
-      ? 20
-      : 24;
-
+  // Maximale Grösse aktiver Punkte
+  const MAX_R = IS_MOBILE ? 20 : 24;
 
   // =========================================================================
   // CURSOR
   // =========================================================================
 
   const CURSOR_RADIUS = 185;
-
-  const MAX_PULL =
-    IS_MOBILE
-      ? 21
-      : 25;
-
+  const MAX_PULL = IS_MOBILE ? 21 : 25;
   const ACTIVE_COUNT = 3;
-
 
   // =========================================================================
   // DISTANCE SCALE
   // =========================================================================
 
   const DISTANT_RADIUS = 260;
-
-  const DISTANT_MIN_SCALE =
-    IS_MOBILE
-      ? 0.48
-      : 0.55;
-
+  const DISTANT_MIN_SCALE = IS_MOBILE ? 0.48 : 0.55;
 
   // =========================================================================
   // MOBILE OPACITY
   // =========================================================================
 
   const MOBILE_MIN_OPACITY = 0.16;
-
   const MOBILE_FADE_RADIUS = 300;
-
 
   // =========================================================================
   // FUSION
   // =========================================================================
 
   const FUSION_DISTANCE = 40;
-
   const RELEASE_DISTANCE = 49;
-
 
   // =========================================================================
   // PHYSICS
   // =========================================================================
 
   const SPRING_K = 0.075;
-
   const DAMP = 0.80;
-
 
   // =========================================================================
   // DROP WAVE
   // =========================================================================
 
   const ROW_DELAY = 0.055;
-
   const BOUNCE_AMP = 12;
-
   const DECAY = 4.2;
-
   const FREQ = 13;
-
   const COL_SPREAD = 0.65;
-
 
   // =========================================================================
   // PERFORMANCE
   // =========================================================================
 
   const normalElements = [];
-
   const liquidGroupsCache = [];
-
   const MAX_FRAME_DT = 0.033;
-
 
   // =========================================================================
   // STATE
@@ -289,78 +333,33 @@ preserveAspectRatio="none"
 
   let W = 0;
   let H = 0;
-
   let dots = [];
-
+  let fieldBounds = { x0: 0, y0: 0, x1: 0, y1: 0 };
   let drops = [];
-
   let t = 0;
-
-  let lastTime =
-    performance.now();
-
+  let lastTime = performance.now();
   let nextDropAt = 0.6;
 
-
-  const mouse = {
-
-    x: -9999,
-    y: -9999,
-
-    on: false
-
-  };
-
+  const mouse = { x: -9999, y: -9999, on: false };
 
   // =========================================================================
   // GRID SPACING
   // =========================================================================
 
   function getSpacing() {
-
-    const availableWidth =
-      W - 60;
-
-
-    return Math.min(
-      MAX_SPACING,
-      Math.max(
-        MIN_SPACING,
-        availableWidth /
-        (COLS - 1)
-      )
-    );
-
+    const availableWidth = W - 60;
+    return Math.min(MAX_SPACING, Math.max(MIN_SPACING, availableWidth / (COLS - 1)));
   }
-
 
   // =========================================================================
   // CREATE SVG CIRCLE
   // =========================================================================
 
   function createCircle(className) {
-
-    const circle =
-      document.createElementNS(
-        SVG_NS,
-        'circle'
-      );
-
-
-    if (className) {
-
-      circle.setAttribute(
-        'class',
-        className
-      );
-
-    }
-
-
+    const circle = document.createElementNS(SVG_NS, 'circle');
+    if (className) circle.setAttribute('class', className);
     return circle;
-
   }
-
 
   // =========================================================================
   // CREATE STATIC SVG STRUCTURE
@@ -370,105 +369,34 @@ preserveAspectRatio="none"
 
     normalDots.replaceChildren();
 
-
-    for (
-      let i = 0;
-      i < COLS * ROWS;
-      i++
-    ) {
-
-      const circle =
-        createCircle(
-          'normal-dot'
-        );
-
-
-      normalDots.appendChild(
-        circle
-      );
-
-
-      normalElements.push(
-        circle
-      );
-
+    for (let i = 0; i < COLS * ROWS; i++) {
+      const circle = createCircle('normal-dot');
+      normalDots.appendChild(circle);
+      normalElements.push(circle);
     }
 
+    for (let i = 0; i < ACTIVE_COUNT; i++) {
 
-    for (
-      let i = 0;
-      i < ACTIVE_COUNT;
-      i++
-    ) {
-
-      const group =
-        document.createElementNS(
-          SVG_NS,
-          'g'
-        );
-
-
-      group.setAttribute(
-        'class',
-        'liquid-group'
-      );
-
+      const group = document.createElementNS(SVG_NS, 'g');
+      group.setAttribute('class', 'liquid-group');
 
       const circles = [];
 
-
-      for (
-        let j = 0;
-        j < ACTIVE_COUNT;
-        j++
-      ) {
-
-        const circle =
-          createCircle();
-
-
-        circle.setAttribute(
-          'fill',
-          '#fff'
-        );
-
-
-        circle.style.display =
-          'none';
-
-
-        group.appendChild(
-          circle
-        );
-
-
-        circles.push(
-          circle
-        );
-
+      for (let j = 0; j < ACTIVE_COUNT; j++) {
+        const circle = createCircle();
+        circle.setAttribute('fill', '#fff');
+        circle.style.display = 'none';
+        group.appendChild(circle);
+        circles.push(circle);
       }
 
-
-      group.style.display =
-        'none';
-
-
-      liquidGroups.appendChild(
-        group
-      );
-
-
-      liquidGroupsCache.push({
-
-        group,
-        circles
-
-      });
+      group.style.display = 'none';
+      liquidGroups.appendChild(group);
+      liquidGroupsCache.push({ group, circles });
 
     }
 
   }
-
 
   // =========================================================================
   // BUILD GRID
@@ -476,90 +404,47 @@ preserveAspectRatio="none"
 
   function buildGrid() {
 
-    const spacing =
-      getSpacing();
+    const spacing = getSpacing();
+    const gridWidth = (COLS - 1) * spacing;
+    const gridHeight = (ROWS - 1) * spacing;
+    const ox = (W - gridWidth) / 2;
+    const oy = (H - gridHeight) / 2;
 
+    // Punktefeld: Raster plus halber Abstand als Rand
+    const pad = spacing / 2;
 
-    const gridWidth =
-      (COLS - 1) *
-      spacing;
-
-
-    const gridHeight =
-      (ROWS - 1) *
-      spacing;
-
-
-    const ox =
-      (W - gridWidth) /
-      2;
-
-
-    const oy =
-      (H - gridHeight) /
-      2;
-
+    fieldBounds = {
+      x0: ox - pad,
+      y0: oy - pad,
+      x1: ox + gridWidth + pad,
+      y1: oy + gridHeight + pad
+    };
 
     dots = [];
 
+    for (let row = 0; row < ROWS; row++) {
+      for (let col = 0; col < COLS; col++) {
 
-    for (
-      let row = 0;
-      row < ROWS;
-      row++
-    ) {
-
-      for (
-        let col = 0;
-        col < COLS;
-        col++
-      ) {
-
-        const bx =
-          ox +
-          col * spacing;
-
-
-        const by =
-          oy +
-          row * spacing;
-
+        const bx = ox + col * spacing;
+        const by = oy + row * spacing;
 
         dots.push({
-
-          bx,
-          by,
-
-          x: bx,
-          y: by,
-
-          vx: 0,
-          vy: 0,
-
+          bx, by,
+          x: bx, y: by,
+          vx: 0, vy: 0,
           r: BASE_R,
-
-          targetR:
-            BASE_R,
-
+          targetR: BASE_R,
           opacity: 1,
-
           targetOpacity: 1,
-
-          col,
-          row,
-
+          col, row,
           active: 0,
-
           fused: false
-
         });
 
       }
-
     }
 
   }
-
 
   // =========================================================================
   // DROP
@@ -568,34 +453,14 @@ preserveAspectRatio="none"
   function spawnDrop() {
 
     drops.push({
-
-      col:
-        Math.floor(
-          Math.random() *
-          COLS
-        ),
-
+      col: Math.floor(Math.random() * COLS),
       time: t,
-
-      amp:
-        BOUNCE_AMP *
-        (
-          0.7 +
-          Math.random() *
-          0.55
-        )
-
+      amp: BOUNCE_AMP * (0.7 + Math.random() * 0.55)
     });
 
-
-    nextDropAt =
-      t +
-      1.8 +
-      Math.random() *
-      2.4;
+    nextDropAt = t + 1.8 + Math.random() * 2.4;
 
   }
-
 
   // =========================================================================
   // FIND THREE CLOSEST POINTS
@@ -603,137 +468,44 @@ preserveAspectRatio="none"
 
   function getActiveDots() {
 
-    if (!mouse.on) {
+    if (!mouse.on) return [];
 
-      return [];
+    let first = null, second = null, third = null;
+    let firstDist = Infinity, secondDist = Infinity, thirdDist = Infinity;
 
-    }
-
-
-    let first = null;
-    let second = null;
-    let third = null;
-
-    let firstDist = Infinity;
-    let secondDist = Infinity;
-    let thirdDist = Infinity;
-
-
-    const radiusSq =
-      CURSOR_RADIUS *
-      CURSOR_RADIUS;
-
+    const radiusSq = CURSOR_RADIUS * CURSOR_RADIUS;
 
     for (const d of dots) {
 
-      const dx =
-        d.bx -
-        mouse.x;
+      const dx = d.bx - mouse.x;
+      const dy = d.by - mouse.y;
+      const distanceSq = dx * dx + dy * dy;
 
+      if (distanceSq > radiusSq) continue;
 
-      const dy =
-        d.by -
-        mouse.y;
-
-
-      const distanceSq =
-        dx * dx +
-        dy * dy;
-
-
-      if (
-        distanceSq >
-        radiusSq
-      ) {
-
-        continue;
-
+      if (distanceSq < firstDist) {
+        third = second; thirdDist = secondDist;
+        second = first; secondDist = firstDist;
+        first = d; firstDist = distanceSq;
       }
-
-
-      if (
-        distanceSq <
-        firstDist
-      ) {
-
-        third =
-          second;
-
-        thirdDist =
-          secondDist;
-
-
-        second =
-          first;
-
-        secondDist =
-          firstDist;
-
-
-        first =
-          d;
-
-        firstDist =
-          distanceSq;
-
+      else if (distanceSq < secondDist) {
+        third = second; thirdDist = secondDist;
+        second = d; secondDist = distanceSq;
       }
-
-      else if (
-        distanceSq <
-        secondDist
-      ) {
-
-        third =
-          second;
-
-        thirdDist =
-          secondDist;
-
-
-        second =
-          d;
-
-        secondDist =
-          distanceSq;
-
-      }
-
-      else if (
-        distanceSq <
-        thirdDist
-      ) {
-
-        third =
-          d;
-
-        thirdDist =
-          distanceSq;
-
+      else if (distanceSq < thirdDist) {
+        third = d; thirdDist = distanceSq;
       }
 
     }
-
 
     const result = [];
-
-
-    if (first) {
-      result.push(first);
-    }
-
-    if (second) {
-      result.push(second);
-    }
-
-    if (third) {
-      result.push(third);
-    }
-
+    if (first) result.push(first);
+    if (second) result.push(second);
+    if (third) result.push(third);
 
     return result;
 
   }
-
 
   // =========================================================================
   // PHYSICS
@@ -743,417 +515,134 @@ preserveAspectRatio="none"
 
     t += dt;
 
+    if (t >= nextDropAt) spawnDrop();
 
-    if (
-      t >= nextDropAt
-    ) {
-
-      spawnDrop();
-
+    if (drops.length) {
+      drops = drops.filter(drop => (t - drop.time) < 2.5);
     }
 
+    const activeDots = getActiveDots();
 
-    if (
-      drops.length
-    ) {
-
-      drops =
-        drops.filter(
-          drop =>
-            (
-              t -
-              drop.time
-            ) < 2.5
-        );
-
-    }
-
-
-    const activeDots =
-      getActiveDots();
-
+    for (const d of dots) d.active = 0;
+    for (const d of activeDots) d.active = 1;
 
     for (const d of dots) {
 
-      d.active = 0;
+      let tx = d.bx;
+      let ty = d.by;
+      let targetRadius = BASE_R;
+      let targetOpacity = 1;
 
-    }
-
-
-    for (const d of activeDots) {
-
-      d.active = 1;
-
-    }
-
-
-    // =======================================================================
-    // INDIVIDUAL PHYSICS
-    // =======================================================================
-
-    for (const d of dots) {
-
-      let tx =
-        d.bx;
-
-
-      let ty =
-        d.by;
-
-
-      let targetRadius =
-        BASE_R;
-
-
-      let targetOpacity =
-        1;
-
-
-      // =====================================================================
+      // ===================================================================
       // DISTANCE SCALE + MOBILE FADE
-      // =====================================================================
+      // ===================================================================
 
       if (mouse.on) {
 
-        const dx =
-          d.bx -
-          mouse.x;
+        const dx = d.bx - mouse.x;
+        const dy = d.by - mouse.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
 
+        if (distance < DISTANT_RADIUS) {
 
-        const dy =
-          d.by -
-          mouse.y;
+          const normalized = 1 - distance / DISTANT_RADIUS;
+          const influence = normalized * normalized * (3 - 2 * normalized);
+          const scale = DISTANT_MIN_SCALE + (1 - DISTANT_MIN_SCALE) * influence;
 
+          targetRadius = BASE_R * scale;
 
-        const distanceSq =
-          dx * dx +
-          dy * dy;
+        } else {
 
-
-        const distance =
-          Math.sqrt(
-            distanceSq
-          );
-
-
-        // ===================================================================
-        // SIZE
-        // ===================================================================
-
-        if (
-          distance <
-          DISTANT_RADIUS
-        ) {
-
-          const normalized =
-            1 -
-            distance /
-            DISTANT_RADIUS;
-
-
-          const influence =
-            normalized *
-            normalized *
-            (
-              3 -
-              2 *
-              normalized
-            );
-
-
-          const scale =
-            DISTANT_MIN_SCALE +
-            (
-              1 -
-              DISTANT_MIN_SCALE
-            ) *
-            influence;
-
-
-          targetRadius =
-            BASE_R *
-            scale;
+          targetRadius = BASE_R * DISTANT_MIN_SCALE;
 
         }
-        else {
-
-          targetRadius =
-            BASE_R *
-            DISTANT_MIN_SCALE;
-
-        }
-
-
-        // ===================================================================
-        // MOBILE OPACITY
-        // ===================================================================
 
         if (IS_MOBILE) {
 
-          const fadeNormalized =
-            Math.max(
-              0,
-              Math.min(
-                1,
-                1 -
-                distance /
-                MOBILE_FADE_RADIUS
-              )
-            );
+          const fadeNormalized = Math.max(0, Math.min(1, 1 - distance / MOBILE_FADE_RADIUS));
+          const fade = fadeNormalized * fadeNormalized * (3 - 2 * fadeNormalized);
 
-
-          const fade =
-            fadeNormalized *
-            fadeNormalized *
-            (
-              3 -
-              2 *
-              fadeNormalized
-            );
-
-
-          targetOpacity =
-            MOBILE_MIN_OPACITY +
-            (
-              1 -
-              MOBILE_MIN_OPACITY
-            ) *
-            fade;
+          targetOpacity = MOBILE_MIN_OPACITY + (1 - MOBILE_MIN_OPACITY) * fade;
 
         }
 
-      }
-      else {
+      } else {
 
-        targetOpacity =
-          1;
+        targetOpacity = 1;
 
       }
 
-
-      // =====================================================================
+      // ===================================================================
       // DROP WAVE
-      // =====================================================================
+      // ===================================================================
 
       for (const drop of drops) {
 
-        const localT =
-          (
-            t -
-            drop.time
-          ) -
-          d.row *
-          ROW_DELAY;
+        const localT = (t - drop.time) - d.row * ROW_DELAY;
 
+        if (localT <= 0) continue;
 
-        if (
-          localT <= 0
-        ) {
+        const colDist = Math.abs(d.col - drop.col);
+        const lateral = Math.exp(-(colDist * colDist) * COL_SPREAD);
 
-          continue;
+        if (lateral < 0.01) continue;
 
-        }
-
-
-        const colDist =
-          Math.abs(
-            d.col -
-            drop.col
-          );
-
-
-        const lateral =
-          Math.exp(
-            -(
-              colDist *
-              colDist
-            ) *
-            COL_SPREAD
-          );
-
-
-        if (
-          lateral < 0.01
-        ) {
-
-          continue;
-
-        }
-
-
-        ty +=
-          drop.amp *
-          Math.exp(
-            -DECAY *
-            localT
-          ) *
-          Math.sin(
-            FREQ *
-            localT
-          ) *
-          lateral;
+        ty += drop.amp * Math.exp(-DECAY * localT) * Math.sin(FREQ * localT) * lateral;
 
       }
 
-
-      // =====================================================================
+      // ===================================================================
       // CURSOR
-      // =====================================================================
+      // ===================================================================
 
       if (d.active) {
 
-        const dx =
-          mouse.x -
-          d.bx;
+        const dx = mouse.x - d.bx;
+        const dy = mouse.y - d.by;
+        const distSq = dx * dx + dy * dy;
 
+        if (distSq > 0.25 && distSq < CURSOR_RADIUS * CURSOR_RADIUS) {
 
-        const dy =
-          mouse.y -
-          d.by;
+          const dist = Math.sqrt(distSq);
+          const normalized = 1 - dist / CURSOR_RADIUS;
+          const pull = normalized * normalized;
+          const offset = pull * MAX_PULL;
 
+          tx += (dx / dist) * offset;
+          ty += (dy / dist) * offset;
 
-        const distSq =
-          dx * dx +
-          dy * dy;
+          targetRadius = BASE_R + (MAX_R - BASE_R) * pull;
 
-
-        if (
-          distSq > 0.25 &&
-          distSq <
-          CURSOR_RADIUS *
-          CURSOR_RADIUS
-        ) {
-
-          const dist =
-            Math.sqrt(
-              distSq
-            );
-
-
-          const normalized =
-            1 -
-            dist /
-            CURSOR_RADIUS;
-
-
-          const pull =
-            normalized *
-            normalized;
-
-
-          const offset =
-            pull *
-            MAX_PULL;
-
-
-          tx +=
-            (
-              dx /
-              dist
-            ) *
-            offset;
-
-
-          ty +=
-            (
-              dy /
-              dist
-            ) *
-            offset;
-
-
-          targetRadius =
-            BASE_R +
-            (
-              MAX_R -
-              BASE_R
-            ) *
-            pull;
-
-
-          if (IS_MOBILE) {
-
-            targetOpacity =
-              1;
-
-          }
+          if (IS_MOBILE) targetOpacity = 1;
 
         }
 
       }
 
-
-      // =====================================================================
+      // ===================================================================
       // SPRING
-      // =====================================================================
+      // ===================================================================
 
-      d.vx +=
-        (
-          tx -
-          d.x
-        ) *
-        SPRING_K;
+      d.vx += (tx - d.x) * SPRING_K;
+      d.vy += (ty - d.y) * SPRING_K;
 
+      d.vx *= DAMP;
+      d.vy *= DAMP;
 
-      d.vy +=
-        (
-          ty -
-          d.y
-        ) *
-        SPRING_K;
+      d.x += d.vx;
+      d.y += d.vy;
 
-
-      d.vx *=
-        DAMP;
-
-
-      d.vy *=
-        DAMP;
-
-
-      d.x +=
-        d.vx;
-
-
-      d.y +=
-        d.vy;
-
-
-      // =====================================================================
       // RADIUS
-      // =====================================================================
+      d.targetR = targetRadius;
+      d.r += (d.targetR - d.r) * 0.12;
 
-      d.targetR =
-        targetRadius;
-
-
-      d.r +=
-        (
-          d.targetR -
-          d.r
-        ) *
-        0.12;
-
-
-      // =====================================================================
       // OPACITY
-      // =====================================================================
-
-      d.targetOpacity =
-        targetOpacity;
-
-
-      d.opacity +=
-        (
-          d.targetOpacity -
-          d.opacity
-        ) *
-        0.16;
+      d.targetOpacity = targetOpacity;
+      d.opacity += (d.targetOpacity - d.opacity) * 0.16;
 
     }
 
   }
-
 
   // =========================================================================
   // FUSION GROUPING
@@ -1163,150 +652,55 @@ preserveAspectRatio="none"
 
     const active = [];
 
-
     for (const d of dots) {
-
-      if (
-        d.active
-      ) {
-
-        active.push(d);
-
-      }
-
+      if (d.active) active.push(d);
     }
 
-
-    if (
-      active.length < 2
-    ) {
-
-      return [];
-
-    }
-
+    if (active.length < 2) return [];
 
     const groups = [];
+    const used = new Set();
+    const fusionDistanceSq = FUSION_DISTANCE * FUSION_DISTANCE;
 
-    const used =
-      new Set();
+    for (const start of active) {
 
+      if (used.has(start)) continue;
 
-    const fusionDistanceSq =
-      FUSION_DISTANCE *
-      FUSION_DISTANCE;
+      const group = [start];
+      used.add(start);
 
+      for (const candidate of active) {
 
-    for (
-      const start of active
-    ) {
+        if (used.has(candidate)) continue;
 
-      if (
-        used.has(start)
-      ) {
+        let touches = false;
 
-        continue;
+        for (const member of group) {
 
-      }
+          const dx = member.x - candidate.x;
+          const dy = member.y - candidate.y;
 
-
-      const group =
-        [start];
-
-
-      used.add(
-        start
-      );
-
-
-      for (
-        const candidate of active
-      ) {
-
-        if (
-          used.has(candidate)
-        ) {
-
-          continue;
-
-        }
-
-
-        let touches =
-          false;
-
-
-        for (
-          const member of group
-        ) {
-
-          const dx =
-            member.x -
-            candidate.x;
-
-
-          const dy =
-            member.y -
-            candidate.y;
-
-
-          const distanceSq =
-            dx * dx +
-            dy * dy;
-
-
-          if (
-            distanceSq <=
-            fusionDistanceSq
-          ) {
-
-            touches =
-              true;
-
+          if (dx * dx + dy * dy <= fusionDistanceSq) {
+            touches = true;
             break;
-
           }
 
         }
 
-
-        if (
-          touches &&
-          group.length <
-          ACTIVE_COUNT
-        ) {
-
-          group.push(
-            candidate
-          );
-
-
-          used.add(
-            candidate
-          );
-
+        if (touches && group.length < ACTIVE_COUNT) {
+          group.push(candidate);
+          used.add(candidate);
         }
 
       }
 
-
-      if (
-        group.length >= 2
-      ) {
-
-        groups.push(
-          group
-        );
-
-      }
+      if (group.length >= 2) groups.push(group);
 
     }
-
 
     return groups;
 
   }
-
 
   // =========================================================================
   // RENDER
@@ -1314,309 +708,98 @@ preserveAspectRatio="none"
 
   function render() {
 
-    const fusionGroups =
-      getFusionGroups();
+    const fusionGroups = getFusionGroups();
+    const fusedDots = new Set();
 
-
-    const fusedDots =
-      new Set();
-
-
-    for (
-      const group of fusionGroups
-    ) {
-
-      for (
-        const d of group
-      ) {
-
-        d.fused =
-          true;
-
-
-        fusedDots.add(
-          d
-        );
-
+    for (const group of fusionGroups) {
+      for (const d of group) {
+        d.fused = true;
+        fusedDots.add(d);
       }
-
     }
 
-
-    // =======================================================================
     // NORMAL DOTS
-    // =======================================================================
+    for (let i = 0; i < dots.length; i++) {
 
-    for (
-      let i = 0;
-      i < dots.length;
-      i++
-    ) {
+      const d = dots[i];
+      const circle = normalElements[i];
 
-      const d =
-        dots[i];
-
-
-      const circle =
-        normalElements[i];
-
-
-      if (
-        fusedDots.has(d)
-      ) {
-
-        circle.style.display =
-          'none';
-
+      if (fusedDots.has(d)) {
+        circle.style.display = 'none';
         continue;
-
       }
 
-
-      circle.style.display =
-        'block';
-
-
-      circle.setAttribute(
-        'cx',
-        d.x
-      );
-
-
-      circle.setAttribute(
-        'cy',
-        d.y
-      );
-
-
-      circle.setAttribute(
-        'r',
-        d.r
-      );
-
-
-      circle.setAttribute(
-        'opacity',
-        IS_MOBILE
-          ? d.opacity
-          : 1
-      );
+      circle.style.display = 'block';
+      circle.setAttribute('cx', d.x);
+      circle.setAttribute('cy', d.y);
+      circle.setAttribute('r', d.r);
+      circle.setAttribute('opacity', IS_MOBILE ? d.opacity : 1);
 
     }
 
-
-    // =======================================================================
     // LIQUID GROUPS
-    // =======================================================================
-
-    for (
-      const cached of
-      liquidGroupsCache
-    ) {
-
-      cached.group.style.display =
-        'none';
-
-
-      for (
-        const circle of
-        cached.circles
-      ) {
-
-        circle.style.display =
-          'none';
-
-      }
-
+    for (const cached of liquidGroupsCache) {
+      cached.group.style.display = 'none';
+      for (const circle of cached.circles) circle.style.display = 'none';
     }
 
+    for (let groupIndex = 0; groupIndex < fusionGroups.length; groupIndex++) {
 
-    for (
-      let groupIndex = 0;
-      groupIndex <
-      fusionGroups.length;
-      groupIndex++
-    ) {
+      const group = fusionGroups[groupIndex];
+      const cached = liquidGroupsCache[groupIndex];
 
-      const group =
-        fusionGroups[
-          groupIndex
-        ];
+      if (!cached) continue;
 
+      cached.group.style.display = 'block';
 
-      const cached =
-        liquidGroupsCache[
-          groupIndex
-        ];
+      for (let i = 0; i < group.length; i++) {
 
+        const d = group[i];
+        const circle = cached.circles[i];
 
-      if (!cached) {
-        continue;
-      }
-
-
-      cached.group.style.display =
-        'block';
-
-
-      for (
-        let i = 0;
-        i < group.length;
-        i++
-      ) {
-
-        const d =
-          group[i];
-
-
-        const circle =
-          cached.circles[i];
-
-
-        circle.style.display =
-          'block';
-
-
-        circle.setAttribute(
-          'cx',
-          d.x
-        );
-
-
-        circle.setAttribute(
-          'cy',
-          d.y
-        );
-
-
-        circle.setAttribute(
-          'r',
-          d.r
-        );
-
-
-        circle.setAttribute(
-          'opacity',
-          1
-        );
+        circle.style.display = 'block';
+        circle.setAttribute('cx', d.x);
+        circle.setAttribute('cy', d.y);
+        circle.setAttribute('r', d.r);
+        circle.setAttribute('opacity', 1);
 
       }
 
     }
 
   }
-
 
   // =========================================================================
   // POINTER
   // =========================================================================
 
-  function updatePointer(
-    x,
-    y
-  ) {
+  function insideField(x, y) {
+    return (
+      x >= fieldBounds.x0 && x <= fieldBounds.x1 &&
+      y >= fieldBounds.y0 && y <= fieldBounds.y1
+    );
+  }
 
-    const rect =
-      wrap.getBoundingClientRect();
+  function updatePointer(x, y) {
 
+    const rect = wrap.getBoundingClientRect();
 
-    mouse.x =
-      x -
-      rect.left;
+    mouse.x = x - rect.left;
+    mouse.y = y - rect.top;
 
-
-    mouse.y =
-      y -
-      rect.top;
-
-
-    mouse.on =
-      true;
+    // Im Punktefeld: aktiv. Ausserhalb: alles zurück in Ruhe.
+    mouse.on = insideField(mouse.x, mouse.y);
 
   }
 
+  wrap.addEventListener('pointermove', e => updatePointer(e.clientX, e.clientY), { passive: true });
+  wrap.addEventListener('pointerdown', e => updatePointer(e.clientX, e.clientY), { passive: true });
+  wrap.addEventListener('pointerleave', () => { mouse.on = false; }, { passive: true });
+  wrap.addEventListener('pointercancel', () => { mouse.on = false; }, { passive: true });
 
-  wrap.addEventListener(
-    'pointermove',
-    e => {
-
-      updatePointer(
-        e.clientX,
-        e.clientY
-      );
-
-    },
-    {
-      passive: true
-    }
-  );
-
-
-  wrap.addEventListener(
-    'pointerdown',
-    e => {
-
-      updatePointer(
-        e.clientX,
-        e.clientY
-      );
-
-    },
-    {
-      passive: true
-    }
-  );
-
-
-  wrap.addEventListener(
-    'pointerleave',
-    () => {
-
-      mouse.on =
-        false;
-
-    },
-    {
-      passive: true
-    }
-  );
-
-
-  wrap.addEventListener(
-    'pointercancel',
-    () => {
-
-      mouse.on =
-        false;
-
-    },
-    {
-      passive: true
-    }
-  );
-
-
-  window.addEventListener(
-    'pointerup',
-    () => {
-
-      if (
-        window.matchMedia(
-          '(pointer: coarse)'
-        ).matches
-      ) {
-
-        mouse.on =
-          false;
-
-      }
-
-    },
-    {
-      passive: true
-    }
-  );
-
+  window.addEventListener('pointerup', () => {
+    if (window.matchMedia('(pointer: coarse)').matches) mouse.on = false;
+  }, { passive: true });
 
   // =========================================================================
   // RESIZE
@@ -1624,69 +807,27 @@ preserveAspectRatio="none"
 
   let resizeTimer;
 
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 80);
+  }, { passive: true });
 
-  window.addEventListener(
-    'resize',
-    () => {
-
-      clearTimeout(
-        resizeTimer
-      );
-
-
-      resizeTimer =
-        setTimeout(
-          resize,
-          80
-        );
-
-    },
-    {
-      passive: true
-    }
-  );
-
-
-  window.addEventListener(
-    'orientationchange',
-    () => {
-
-      setTimeout(
-        resize,
-        120
-      );
-
-    },
-    {
-      passive: true
-    }
-  );
-
+  window.addEventListener('orientationchange', () => {
+    setTimeout(resize, 120);
+  }, { passive: true });
 
   function resize() {
 
-    const rect =
-      wrap.getBoundingClientRect();
+    const rect = wrap.getBoundingClientRect();
 
+    W = rect.width;
+    H = rect.height;
 
-    W =
-      rect.width;
-
-
-    H =
-      rect.height;
-
-
-    svg.setAttribute(
-      'viewBox',
-      `0 0 ${W} ${H}`
-    );
-
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
 
     buildGrid();
 
   }
-
 
   // =========================================================================
   // ANIMATION LOOP
@@ -1694,32 +835,15 @@ preserveAspectRatio="none"
 
   function loop(now) {
 
-    const dt =
-      Math.min(
-        (
-          now -
-          lastTime
-        ) /
-        1000,
-        MAX_FRAME_DT
-      );
-
-
-    lastTime =
-      now;
-
+    const dt = Math.min((now - lastTime) / 1000, MAX_FRAME_DT);
+    lastTime = now;
 
     tick(dt);
-
     render();
 
-
-    requestAnimationFrame(
-      loop
-    );
+    requestAnimationFrame(loop);
 
   }
-
 
   // =========================================================================
   // INIT
@@ -1728,12 +852,7 @@ preserveAspectRatio="none"
   createRenderObjects();
 
   resize();
-
-
-  requestAnimationFrame(
-    loop
-  );
-
+  requestAnimationFrame(loop);
 
 })();
 </script>
