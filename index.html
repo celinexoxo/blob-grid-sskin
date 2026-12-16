@@ -161,6 +161,16 @@
     gap: 18px;
   }
 
+  /* Touch-Geräte: Weichzeichner hinter dem Feld weglassen,
+     er muss sonst bei jeder Punktbewegung neu berechnet werden */
+  @media (pointer: coarse) {
+    .sale {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: rgba(255, 255, 255, 0.06);
+    }
+  }
+
   @media (max-width: 520px) {
     .sale {
       flex-direction: column;
