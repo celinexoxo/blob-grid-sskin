@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="#fff">
+  <circle cx="202.5" cy="14" r="13"/>
+  <circle cx="309.5" cy="14" r="13"/>
+  <circle cx="95" cy="95" r="27"/>
+  <circle cx="202.5" cy="95" r="27"/>
+  <circle cx="309.5" cy="95" r="27"/>
+  <circle cx="417" cy="95" r="27"/>
+  <circle cx="14" cy="202.5" r="13"/>
+  <circle cx="95" cy="202.5" r="27"/>
+  <circle cx="202.5" cy="202.5" r="40"/>
+  <circle cx="309.5" cy="202.5" r="40"/>
+  <circle cx="417" cy="202.5" r="27"/>
+  <circle cx="498" cy="202.5" r="13"/>
+  <circle cx="14" cy="309.5" r="13"/>
+  <circle cx="95" cy="309.5" r="27"/>
+  <circle cx="202.5" cy="309.5" r="40"/>
+  <circle cx="309.5" cy="309.5" r="40"/>
+  <circle cx="417" cy="309.5" r="27"/>
+  <circle cx="498" cy="309.5" r="13"/>
+  <circle cx="95" cy="417" r="27"/>
+  <circle cx="202.5" cy="417" r="27"/>
+  <circle cx="309.5" cy="417" r="27"/>
+  <circle cx="417" cy="417" r="27"/>
+  <circle cx="202.5" cy="498" r="13"/>
+  <circle cx="309.5" cy="498" r="13"/>
+</svg>
